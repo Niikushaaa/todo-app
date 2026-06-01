@@ -1,0 +1,607 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Kanit:wght@400;500&display=swap");
+
+:root {
+  --purple: #6c63ff;
+  --purple-hover: #534cc2;
+  --black: #252525;
+  --white: #f7f7f7;
+  --placeholder-light: #c3c1e5;
+  --focus-light: 0 0 4px rgba(108, 99, 255, 1);
+  --focus-dark: 0 0 4px rgba(255, 255, 255, 1);
+  --modal-shadow: 0 4px 140px rgba(0, 0, 0, 0.33);
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  background: white;
+  color: var(--black);
+  display: flex;
+  justify-content: center;
+  font-family: "Kanit", Arial, sans-serif;
+}
+
+.app.dark {
+  background: var(--black);
+  color: white;
+}
+
+.todo-page {
+  width: 750px;
+  min-height: 710px;
+  padding-top: 40px;
+  position: relative;
+}
+
+.todo-page h1 {
+  text-align: center;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+/* Top Controls */
+
+.top-controls {
+  width: 750px;
+  height: 38px;
+  display: flex;
+  gap: 16px;
+}
+
+/* Search */
+
+.search-wrapper {
+  width: 595px;
+  height: 38px;
+  border: 1px solid var(--purple);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+}
+
+.search-wrapper:focus-within {
+  box-shadow: var(--focus-light);
+}
+
+.dark .search-wrapper {
+  border-color: white;
+}
+
+.dark .search-wrapper:focus-within {
+  box-shadow: var(--focus-dark);
+}
+
+.search-wrapper input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--black);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.dark .search-wrapper input {
+  color: white;
+}
+
+.search-wrapper input::placeholder {
+  color: var(--placeholder-light);
+}
+
+.dark .search-wrapper input::placeholder {
+  color: #666666;
+}
+
+.search-icon {
+  color: var(--purple);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.dark .search-icon {
+  color: white;
+}
+
+/* Custom Dropdown */
+
+.custom-select {
+  width: 85px;
+  position: relative;
+  z-index: 10;
+}
+
+.select-button {
+  width: 85px;
+  height: 38px;
+  background: var(--purple);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-family: "Kanit", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--focus-light);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.select-button:hover {
+  background: var(--purple-hover);
+}
+
+.dark .select-button {
+  box-shadow: var(--focus-dark);
+}
+
+.dark .select-button:hover {
+  background: var(--purple-hover);
+}
+
+.select-button.active {
+  border-radius: 5px 5px 0 0;
+}
+
+.select-arrow {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.select-menu {
+  width: 85px;
+  background: var(--white);
+  border: 1px solid var(--purple);
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  overflow: hidden;
+  position: absolute;
+  top: 38px;
+  left: 0;
+}
+
+.select-menu button {
+  width: 100%;
+  height: 32px;
+  background: var(--white);
+  color: var(--purple);
+  border: none;
+  text-align: left;
+  padding-left: 8px;
+  font-family: "Kanit", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.select-menu button:hover {
+  background: rgba(108, 99, 255, 0.12);
+}
+
+.dark .select-menu {
+  background: var(--white);
+  border-color: var(--purple);
+}
+
+.dark .select-menu button {
+  background: var(--white);
+  color: var(--purple);
+}
+
+.dark .select-menu button:hover {
+  background: rgba(108, 99, 255, 0.12);
+}
+
+/* Theme Button */
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  background: var(--purple);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 22px;
+  line-height: 38px;
+  box-shadow: var(--focus-light);
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--purple-hover);
+  box-shadow: 0 0 8px rgba(108, 99, 255, 0.9);
+}
+
+.dark .theme-toggle {
+  box-shadow: var(--focus-dark);
+}
+
+.dark .theme-toggle:hover {
+  background: var(--purple-hover);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* Todo List */
+
+.content-area {
+  width: 750px;
+  height: 575px;
+  position: relative;
+  display: flex;
+}
+
+.notes-list {
+  width: 520px;
+  margin-left: 115px;
+  margin-top: 30px;
+}
+
+.note-item {
+  width: 520px;
+  min-height: 43px;
+  display: flex;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(108, 99, 255, 0.5);
+  margin-bottom: 17px;
+  padding-bottom: 16px;
+}
+
+.note-item:last-child {
+  border-bottom: none;
+}
+
+.checkbox {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  border: 1px solid var(--purple);
+  border-radius: 2px;
+  background: transparent;
+  color: white;
+  margin-right: 17px;
+  font-size: 18px;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.checkbox.checked {
+  background: var(--purple);
+}
+
+.note-text {
+  width: 420px;
+  color: var(--black);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+  word-break: break-word;
+}
+
+.dark .note-text {
+  color: white;
+}
+
+.note-text.completed {
+  color: rgba(37, 37, 37, 0.5);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.dark .note-text.completed {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Edit / Delete hover states */
+
+.note-actions {
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: 0.2s ease;
+}
+
+.note-item:hover .note-actions {
+  opacity: 1;
+}
+
+.note-actions button {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #cdcdcd;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.note-actions .edit-button:hover {
+  color: var(--purple);
+}
+
+.note-actions .delete-button:hover {
+  color: #e50000;
+}
+
+/* Empty State */
+
+.empty-state {
+  width: 100%;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 18px;
+}
+
+.empty-state img {
+  width: 221px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+
+.empty-state p {
+  font-family: "Kanit", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--black);
+}
+
+.dark .empty-state p {
+  color: white;
+}
+
+/* Floating Add Button */
+
+.add-floating {
+  width: 50px;
+  height: 50px;
+  background: var(--purple);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  position: absolute;
+  right: 8px;
+  bottom: 32px;
+  font-size: 34px;
+  line-height: 46px;
+  box-shadow: var(--focus-light);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.add-floating:hover {
+  background: var(--purple-hover);
+  box-shadow:
+    0 0 0 4px rgba(108, 99, 255, 0.35),
+    0 0 8px rgba(108, 99, 255, 0.9);
+}
+
+.dark .add-floating {
+  box-shadow: var(--focus-dark);
+}
+
+.dark .add-floating:hover {
+  background: var(--purple-hover);
+  box-shadow:
+    0 0 0 4px rgba(108, 99, 255, 0.45),
+    0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* Modal */
+
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(37, 37, 37, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.modal {
+  width: 500px;
+  min-height: 289px;
+  background: white;
+  color: var(--black);
+  border-radius: 16px;
+  padding: 18px 30px;
+  box-shadow: var(--modal-shadow);
+}
+
+.dark .modal {
+  background: var(--black);
+  color: white;
+  border: 1px solid white;
+}
+
+.modal h2 {
+  text-align: center;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.modal input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--purple);
+  border-radius: 5px;
+  background: transparent;
+  outline: none;
+  color: var(--black);
+  font-size: 16px;
+  padding: 8px 16px;
+  font-family: "Inter", Arial, sans-serif;
+  font-weight: 500;
+}
+
+.modal input:focus {
+  box-shadow: var(--focus-light);
+}
+
+.dark .modal input {
+  color: white;
+  border-color: white;
+}
+
+.dark .modal input:focus {
+  box-shadow: var(--focus-dark);
+}
+
+.modal input::placeholder {
+  color: var(--placeholder-light);
+}
+
+.dark .modal input::placeholder {
+  color: #666666;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 90px;
+}
+
+.modal-buttons button {
+  height: 38px;
+  border-radius: 5px;
+  font-size: 18px;
+  line-height: 18px;
+  font-weight: 500;
+  padding: 0 22px;
+  font-family: "Kanit", Arial, sans-serif;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.modal-buttons button:first-child {
+  min-width: 110px;
+  background: transparent;
+  border: 1px solid var(--purple);
+  color: var(--purple);
+}
+
+.modal-buttons button:first-child:hover {
+  background: rgba(108, 99, 255, 0.08);
+  box-shadow: var(--focus-light);
+}
+
+.dark .modal-buttons button:first-child {
+  color: white;
+  border-color: white;
+}
+
+.dark .modal-buttons button:first-child:hover {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: var(--focus-dark);
+}
+
+.modal-buttons button:last-child {
+  min-width: 97px;
+  background: var(--purple);
+  border: 1px solid var(--purple);
+  color: white;
+}
+
+.modal-buttons button:last-child:hover {
+  background: var(--purple-hover);
+  border-color: var(--purple-hover);
+  box-shadow: var(--focus-light);
+}
+
+.dark .modal-buttons button:last-child:hover {
+  background: var(--purple-hover);
+  border-color: var(--purple-hover);
+  box-shadow: var(--focus-dark);
+}
+
+/* Responsive */
+
+@media (max-width: 820px) {
+  .todo-page,
+  .top-controls,
+  .content-area {
+    width: 100%;
+  }
+
+  .todo-page {
+    padding: 40px 20px;
+  }
+
+  .search-wrapper {
+    width: 100%;
+  }
+
+  .notes-list {
+    width: calc(100% - 60px);
+    margin-left: 0;
+  }
+
+  .note-item {
+    width: 100%;
+  }
+
+  .note-text {
+    width: auto;
+    flex: 1;
+  }
+
+  .add-floating {
+    right: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .top-controls {
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .search-wrapper {
+    width: 100%;
+  }
+
+  .custom-select,
+  .select-button,
+  .select-menu {
+    width: 120px;
+  }
+
+  .notes-list {
+    width: 100%;
+  }
+
+  .note-actions {
+    opacity: 1;
+  }
+
+  .empty-state img {
+    width: 180px;
+  }
+
+  .add-floating {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+  }
+
+  .modal {
+    width: calc(100% - 30px);
+  }
+}
